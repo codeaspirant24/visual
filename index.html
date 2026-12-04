@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cultre Boat | About & Contact</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&family=Oswald:wght@400;500;600;700&family=Rye&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #2b4a66;
+  --deep: #213a52;
+  --text: #f4f7fa;
+  --muted: #b9c8d6;
+  --accent: #ff6b4a;
+  --blue: #1760f5;
+  --line: rgba(255,255,255,.25);
+  --gutter: clamp(22px, 6vw, 80px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, Arial, sans-serif;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+a {
+  color: inherit;
+}
+
+.wrap {
+  width: min(100% - 2 * var(--gutter), 1280px);
+  margin: auto;
+}
+
+/* PAGE SWITCHING LOGIC */
+.page {
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* NAVIGATION */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px var(--gutter);
+  background: rgba(43,74,102,.96);
+  backdrop-filter: blur(8px);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  text-decoration: none;
+  font: 1.7rem "Bebas Neue", Impact, sans-serif;
+  letter-spacing: .05em;
+}
+
+.logo svg {
+  width: 28px;
+  height: 28px;
+}
+
+.menu-btn {
+  display: none;
+  width: 42px;
+  height: 40px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.menu-btn span {
+  display: block;
+  height: 3px;
+  margin: 7px 0;
+  background: white;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.nav a {
+  text-decoration: none;
+  text-transform: uppercase;
+  font: 1.35rem "Bebas Neue", Impact, sans-serif;
+  letter-spacing: .06em;
+  cursor: pointer;
+}
+
+.nav a:hover,
+.nav a.active {
+  color: var(--accent);
+}
+
+/* COMMON SECTIONS */
+section {
+  padding-block: clamp(48px, 7vw, 88px);
+}
+
+.eyebrow,
+.label {
+  margin: 0;
+  color: var(--muted);
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.eyebrow:before {
+  content: "";
+  width: 40px;
+  height: 1px;
+  background: var(--muted);
+}
+
+h1, h2, h3 {
+  font-family: "Bebas Neue", Impact, sans-serif;
+  font-weight: 400;
+}
+
+.hero {
+  padding-top: clamp(55px, 9vw, 110px);
+}
+
+.hero h1 {
+  max-width: 1000px;
+  margin: 18px 0 0;
+  font-size: clamp(3rem, 7vw, 6.2rem);
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.lead {
+  margin: 0;
+  font-size: clamp(1.15rem, 2.3vw, 1.8rem);
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.lead strong {
+  color: var(--accent);
+}
+
+/* ABOUT GALLERY (3 Photos) */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.gallery figure {
+  margin: 0;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #3a5f80, #1f3850);
+}
+
+.gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.gallery figure:hover img {
+  transform: scale(1.05);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 26px;
+  padding: 0;
+  list-style: none;
+}
+
+.chips li {
+  padding: 8px 17px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+/* STATS */
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  border-block: 1px solid var(--line);
+}
+
+.num {
+  display: block;
+  font: clamp(3.5rem, 9vw, 7rem)/1 "Bebas Neue", Impact, sans-serif;
+}
+
+/* WORK STEPS */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+}
+
+.step-no {
+  color: var(--accent);
+  font-size: .8rem;
+  letter-spacing: .2em;
+  font-weight: 600;
+}
+
+.steps h3 {
+  margin: 8px 0;
+  font-size: 1.8rem;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+
+.steps p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* BOTTOM SOCIAL LINKS */
+.bottom-socials {
+  display: flex;
+  gap: 40px;
+  margin-top: 60px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+
+.bottom-socials a {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  text-decoration: none;
+  font: 1.4rem "Bebas Neue", Impact, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--text);
+  transition: color 0.2s;
+}
+
+.bottom-socials a::before {
+  content: "";
+  width: 35px;
+  height: 1px;
+  background: var(--text);
+}
+
+.bottom-socials a:hover {
+  color: var(--accent);
+}
+
+/* CONTACT SECTION */
+.contact-section {
+  background: var(--deep);
+  min-height: calc(100vh - 140px);
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(45px, 8vw, 120px);
+  align-items: start;
+}
+
+.contact-title {
+  margin: 0;
+  font: clamp(2.5rem, 5vw, 4.4rem)/1.12 "Rye", "Bebas Neue", serif;
+  text-transform: uppercase;
+}
+
+/* OFFICE */
+.office {
+  margin-top: 70px;
+}
+
+.office h3 {
+  margin: 0 0 15px;
+  font: 1.3rem "Rye", serif;
+}
+
+.office p {
+  margin: 0;
+  font: 1rem "Rye", serif;
+}
+
+/* CONTACT SOCIAL ICONS */
+.socials {
+  display: flex;
+  gap: 16px;
+  margin-top: 45px;
+}
+
+.socials a {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: white;
+  color: #050505;
+  text-decoration: none;
+  font: bold 24px Arial, sans-serif;
+  transition: transform .2s;
+}
+
+.socials a:hover {
+  transform: translateY(-4px);
+}
+
+/* CONTACT FORM */
+.field {
+  margin-bottom: 24px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 8px;
+  font: 14px "Rye", "Bebas Neue", serif;
+  text-transform: uppercase;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  padding: 13px 19px;
+  background: white;
+  color: #294963;
+  font: 500 16px Oswald, Arial, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.field input {
+  height: 49px;
+}
+
+.field textarea {
+  min-height: 190px;
+  resize: vertical;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #929eae;
+  opacity: 1;
+}
+
+.field input:focus,
+.field textarea:focus {
+  box-shadow: 0 0 0 3px rgba(23,96,245,.5);
+}
+
+/* SUBMIT BUTTON */
+.submit-row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.submit-btn {
+  min-width: 137px;
+  min-height: 58px;
+  border: 0;
+  border-radius: 5px;
+  padding: 14px 25px;
+  background: var(--blue);
+  color: white;
+  font: 16px "Rye", serif;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.submit-btn:hover {
+  background: #064de0;
+  transform: translateY(-2px);
+}
+
+.form-message {
+  min-height: 24px;
+  margin: 12px 0 0;
+  text-align: right;
+  color: #dce8ff;
+}
+
+.site-footer {
+  padding-block: 30px 45px;
+  color: var(--muted);
+  font-size: .8rem;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 900px) {
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .row {
+    grid-template-columns: 190px 1fr;
+    gap: 25px;
+  }
+
+  .contact-title {
+    font-size: clamp(2.3rem, 5vw, 3.5rem);
+  }
+}
+
+@media (max-width: 650px) {
+  .site-header {
+    padding-block: 12px;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 18px var(--gutter) 24px;
+    background: var(--deep);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .nav.open {
+    display: flex;
+  }
+
+  .nav a {
+    font-size: 1.4rem;
+  }
+
+  .row,
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.7rem, 12vw, 4.5rem);
+  }
+
+  .gallery {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .steps {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .office {
+    margin-top: 38px;
+  }
+
+  .socials {
+    margin-top: 28px;
+  }
+
+  .field textarea {
+    min-height: 160px;
+  }
+
+  .bottom-socials {
+    gap: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *:before, *:after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER / NAVIGATION -->
+<header class="site-header">
+
+  <a class="logo" href="#home" data-page="about-page" aria-label="Cultre Boat home">
+    <svg viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.6"
+    stroke-linecap="round">
+      <circle cx="12" cy="5" r="2"/>
+      <path d="M12 7v13M8 11h8M4 14c0 3.5 3.5 6 8 6s8-2.5 8-6"/>
+    </svg>
+    <span>Cultre Boat</span>
+  </a>
+
+  <button class="menu-btn" id="menuBtn"
+  aria-label="Open menu" aria-expanded="false"
+  aria-controls="mainNav">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <nav class="nav" id="mainNav" aria-label="Main navigation">
+    <a href="#home" data-page="about-page">Home</a>
+    <a href="#about" data-page="about-page" class="active">About</a>
+    <a href="#work" data-page="about-page">Work</a>
+    <a href="#contact" data-page="contact-page">Contact</a>
+  </nav>
+
+</header>
+
+<main>
+
+  <!-- ==================== PAGE 1: ABOUT US ==================== -->
+  <div id="about-page" class="page active">
+
+    <!-- HERO -->
+    <section class="hero wrap" id="home">
+      <p class="eyebrow">Who are we</p>
+      <h1>
+        Everybody loves a good story
+        and we love to build them.
+      </h1>
+    </section>
+
+    <!-- STUDIO -->
+    <section class="row wrap" id="about">
+      <h2 class="label">Our studio</h2>
+      <p class="lead">
+        We're a creative studio that specializes in brand
+        strategy and digital creation, who enjoy a close
+        working relationship with each of our clients and
+        engaging in meaningful digital experiences.
+      </p>
+    </section>
+
+    <!-- GALLERY (3 Photos) -->
+    <section class="wrap">
+      <h2 class="label">Behind the scenes</h2>
+      <div class="gallery">
+        <figure>
+          <img src="photo1.jpg" alt="Behind the scenes photo 1">
+        </figure>
+        <figure>
+          <img src="photo2.jpg" alt="Behind the scenes photo 2">
+        </figure>
+        <figure>
+          <img src="photo3.jpg" alt="Behind the scenes photo 3">
+        </figure>
+      </div>
+    </section>
+
+    <!-- OUR PEOPLE -->
+    <section class="row wrap">
+      <h2 class="label">Our people</h2>
+      <div>
+        <ul class="chips">
+          <li>Marketers</li>
+          <li>Copywriters</li>
+          <li>Thinkers</li>
+          <li>Social media enthusiasts</li>
+          <li>Visual designers</li>
+        </ul>
+        <p class="lead">
+          We're marketers, copywriters, thinkers,
+          social media enthusiasts, visual designers
+          and most importantly,
+          <strong>communicators.</strong>
+        </p>
+      </div>
+    </section>
+
+    <!-- STATISTICS -->
+    <section class="stats wrap">
+      <div>
+        <span class="num">10+</span>
+        <span class="label">Years</span>
+      </div>
+      <div>
+        <span class="num">50+</span>
+        <span class="label">Brands served</span>
+      </div>
+    </section>
+
+    <!-- HOW WE WORK -->
+    <section class="wrap" id="work">
+      <h2 class="label">How we work</h2>
+      <ol class="steps">
+        <li>
+          <span class="step-no">01</span>
+          <h3>Decode the brand</h3>
+          <p>
+            Brand positioning & strategy that defines
+            who the brand is and who it speaks to.
+          </p>
+        </li>
+        <li>
+          <span class="step-no">02</span>
+          <h3>Shape the identity</h3>
+          <p>
+            Brand identity, visual vocabulary and tone
+            of voice that carry the story consistently.
+          </p>
+        </li>
+        <li>
+          <span class="step-no">03</span>
+          <h3>Create across media</h3>
+          <p>
+            Print & digital design, campaigns and
+            collaterals built from one brand system.
+          </p>
+        </li>
+        <li>
+          <span class="step-no">04</span>
+          <h3>Amplify and grow</h3>
+          <p>
+            Content creation & management, influencer
+            collaboration and creative consultancy
+            to build retention.
+          </p>
+        </li>
+      </ol>
+
+      <!-- BOTTOM SOCIAL LINKS -->
+      <div class="bottom-socials">
+        <a href="https://www.facebook.com/CultreBoat/" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.instagram.com/cultreboat/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.linkedin.com/company/cultre-boat/posts/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ==================== PAGE 2: CONTACT US ==================== -->
+  <div id="contact-page" class="page">
+
+    <section class="contact-section" id="contact">
+      <div class="contact-layout wrap">
+
+        <!-- LEFT SIDE -->
+        <div>
+          <h2 class="contact-title">
+            Tell us about your project and find out
+            how we can help your business grow
+          </h2>
+
+          <div class="office">
+            <h3>Our office</h3>
+            <p>Delhi, India</p>
+          </div>
+
+          <!-- SOCIAL MEDIA -->
+          <div class="socials">
+            <a href="https://www.facebook.com/CultreBoat/" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+            <a href="https://www.instagram.com/cultreboat/" target="_blank" rel="noopener" aria-label="Instagram">◎</a>
+            <a href="https://www.linkedin.com/company/cultre-boat/posts/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDE FORM -->
+        <form id="contactForm">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" placeholder="Your full name" autocomplete="name" required>
+          </div>
+
+          <div class="field">
+            <label for="email">Email ID</label>
+            <input id="email" name="email" type="email" placeholder="You@example.com" autocomplete="email" required>
+          </div>
+
+          <div class="field">
+            <label for="phone">Contact number</label>
+            <input id="phone" name="phone" type="tel" placeholder="+91 98765 43210" pattern="[0-9+() .-]{7,20}" required>
+          </div>
+
+          <div class="field">
+            <label for="project">Describe your project</label>
+            <textarea id="project" name="project" placeholder="Tell us about your brand, what you need." required></textarea>
+          </div>
+
+          <div class="submit-row">
+            <button class="submit-btn" type="submit">Submit</button>
+          </div>
+
+          <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+        </form>
+
+      </div>
+    </section>
+
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer wrap">
+  © Cultre Boat — All rights reserved.
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+// Mobile Navigation Menu
+const menuBtn = document.getElementById("menuBtn");
+const mainNav = document.getElementById("mainNav");
+
+menuBtn.addEventListener("click", () => {
+  const opened = mainNav.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", String(opened));
+  menuBtn.setAttribute("aria-label", opened ? "Close menu" : "Open menu");
+});
+
+// Page Switching Logic (About Us vs Contact Us)
+const pageLinks = document.querySelectorAll("[data-page]");
+const pages = document.querySelectorAll(".page");
+const navLinks = mainNav.querySelectorAll("a");
+
+function switchPage(targetPageId, targetSectionId) {
+  pages.forEach(page => {
+    page.classList.toggle("active", page.id === targetPageId);
+  });
+
+  mainNav.classList.remove("open");
+  menuBtn.setAttribute("aria-expanded", "false");
+  menuBtn.setAttribute("aria-label", "Open menu");
+
+  if (targetSectionId && targetSectionId !== "#contact" && targetSectionId !== "#home") {
+    const section = document.querySelector(targetSectionId);
+    if (section) {
+      section.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+  }
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+pageLinks.forEach(link => {
+  link.addEventListener("click", (e) => {
+    e.preventDefault();
+    const targetPage = link.getAttribute("data-page");
+    const targetHref = link.getAttribute("href");
+
+    navLinks.forEach(nav => nav.classList.remove("active"));
+    if (link.closest("#mainNav")) {
+      link.classList.add("active");
+    } else {
+      mainNav.querySelector('a[href="#about"]').classList.add("active");
+    }
+
+    switchPage(targetPage, targetHref);
+  });
+});
+
+// Contact Form Submission & Reset Cleanup
+const contactForm = document.getElementById("contactForm");
+const formMessage = document.getElementById("formMessage");
+
+contactForm.addEventListener("submit", event => {
+  event.preventDefault();
+  if (!contactForm.reportValidity()) return;
+
+  const name = document.getElementById("name").value.trim();
+  formMessage.textContent =
+    `Thank you, ${name}! Your details have been submitted in this demo.`;
+
+  contactForm.reset();
+});
+
+contactForm.addEventListener("input", () => {
+  if (formMessage.textContent) {
+    formMessage.textContent = "";
+  }
+});
+</script>
+
+</body>
+</html>
